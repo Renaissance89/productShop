@@ -14,6 +14,6 @@ public class ReviewDto {
     private String description;
 //    private List<UserDto> users;
 //    private UserDto user;
-//    private ProductDto product;
+    private ProductDto product;
 
 }

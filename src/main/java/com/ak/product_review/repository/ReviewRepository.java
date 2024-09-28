@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface ReviewRepository extends JpaRepository<Review,Long> {
    List<Review> findByUserId(Long Id);
+   List<Review> findByProductId(Long Id);
 }

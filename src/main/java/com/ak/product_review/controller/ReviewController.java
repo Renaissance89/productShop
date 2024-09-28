@@ -31,18 +31,18 @@ public class ReviewController {
         try {
             Review review = reviewService.getReviewById(reviewId);
             ReviewDto reviewDto = reviewService.convertToReviewDto(review);
-            return ResponseEntity.ok(new ApiResponse("Get User Success!", reviewDto));
+            return ResponseEntity.ok(new ApiResponse("Get review Success!", reviewDto));
 
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.ok().build();
         }
     }
-    @PostMapping("/create/{userId}")
-    public ResponseEntity<ApiResponse> createReview(@PathVariable Long userId, @RequestBody CreateReviewRequest request){
+    @PostMapping("/create/{userId}/{productId}")
+    public ResponseEntity<ApiResponse> createReview(@PathVariable Long userId,@PathVariable Long productId, @RequestBody CreateReviewRequest request){
 //        try{
-            Review theReview = reviewService.CreateReview(userId,request);
+            Review theReview = reviewService.CreateReview(userId,productId,request);
             ReviewDto reviewDto = reviewService.convertToReviewDto(theReview);
-        return ResponseEntity.ok(new ApiResponse("Get User Success!", reviewDto));
+        return ResponseEntity.ok(new ApiResponse("create review Success!", reviewDto));
 //        }catch ()
 
     }

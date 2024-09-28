@@ -43,7 +43,7 @@ public class ProductService implements IProductService {
     @Override
     public Product getProductById(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(()-> new ResourceNotFoundException("not found"));
+                .orElseThrow(()-> new ResourceNotFoundException(" Product not found"));
     }
 
     @Override

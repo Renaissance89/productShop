@@ -16,7 +16,7 @@ public interface IReviewService {
     Review getReviewById(Long id);
     void deleteReviewById(Long id);
 //    List<Review> getAllReviews();
-    Review CreateReview(Long userId, CreateReviewRequest request);
+    Review CreateReview(Long userId,Long productId, CreateReviewRequest request);
     Review updateReview(UpdateReviewRequest request, Long reviewId);
 
 //    Review CreateReview(Long userId, Review review);

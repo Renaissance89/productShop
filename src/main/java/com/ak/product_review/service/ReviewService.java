@@ -3,6 +3,7 @@ package com.ak.product_review.service;
 import com.ak.product_review.dto.ReviewDto;
 import com.ak.product_review.dto.UserDto;
 import com.ak.product_review.exceptions.ResourceNotFoundException;
+import com.ak.product_review.model.Product;
 import com.ak.product_review.model.Review;
 import com.ak.product_review.model.User;
 import com.ak.product_review.repository.ReviewRepository;
@@ -22,6 +23,7 @@ public class ReviewService implements  IReviewService{
     private final ReviewRepository reviewRepository;
     private final UserRepository userRepository;
     private final IUserService userService;
+    private final  IProductService productService;
     private final ModelMapper modelMapper;
 
     @Override
@@ -33,11 +35,13 @@ public class ReviewService implements  IReviewService{
 
 
     @Override
-    public Review CreateReview(Long userId,CreateReviewRequest request) {
+    public Review CreateReview(Long userId,Long ProductId,CreateReviewRequest request) {
         User user = userService.getUserById(userId);
+        Product product = productService.getProductById(ProductId);
         Review review1 = new Review();
         review1.setDescription(request.getDescription());
         review1.setUser(user);
+        review1.setProduct(product);
 
         return reviewRepository.save(review1);
     }
