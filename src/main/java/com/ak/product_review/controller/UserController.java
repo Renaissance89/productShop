@@ -46,18 +46,18 @@ public class UserController {
        return ResponseEntity.ok(new ApiResponse("success",convertedUsers));
     }
 
-    @PostMapping("/add")
-    public ResponseEntity<ApiResponse> createUser(@RequestBody CreateUserRequest request) {
-        try {
-            User user = userService.createUser(request);
-            UserDto userDto = userService.convertUserToDto(user);
-            return ResponseEntity.ok(new ApiResponse("Create User Success!", userDto));
-           // return ResponseEntity.status(HttpStatus.OK).build();
-        } catch (AlreadyExistsException e) {
-            return ResponseEntity.status(CONFLICT).body(new ApiResponse(e.getMessage(), 0));
-           // return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-    }
+//    @PostMapping("/add")
+//    public ResponseEntity<ApiResponse> createUser(@RequestBody CreateUserRequest request) {
+//        try {
+//            User user = userService.createUser(request);
+//            UserDto userDto = userService.convertUserToDto(user);
+//            return ResponseEntity.ok(new ApiResponse("Create User Success!", userDto));
+//           // return ResponseEntity.status(HttpStatus.OK).build();
+//        } catch (AlreadyExistsException e) {
+//            return ResponseEntity.status(CONFLICT).body(new ApiResponse(e.getMessage(), 0));
+//           // return ResponseEntity.status(HttpStatus.CONFLICT).build();
+//        }
+//    }
 
     @PutMapping("/{userId}/update")
     public ResponseEntity<ApiResponse> updateUser(@RequestBody UserUpdateRequest request, @PathVariable Long userId) {
