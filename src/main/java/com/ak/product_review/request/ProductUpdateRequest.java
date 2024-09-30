@@ -1,6 +1,7 @@
 package com.ak.product_review.request;
 
 
+import com.ak.product_review.model.Category;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -12,4 +13,5 @@ public class ProductUpdateRequest {
     private BigDecimal price;
     private int inventory;
     private String description;
+    private Category category;
 }

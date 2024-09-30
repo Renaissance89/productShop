@@ -8,6 +8,7 @@ import com.ak.product_review.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +20,7 @@ import java.util.Set;
 public class DataInitializer implements ApplicationListener<ApplicationReadyEvent> {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
@@ -32,7 +34,7 @@ public class DataInitializer implements ApplicationListener<ApplicationReadyEven
 
     private void createDefaultUserIfNotExits(){
         Role userRole = roleRepository.findByName("ROLE_USER").get();
-        for (int i = 1; i<=2; i++){
+        for (int i = 1; i<=5; i++){
             String defaultEmail = "akash"+i+"@email.com";
             if (userRepository.existsByEmail(defaultEmail)){
                 continue;
@@ -41,9 +43,11 @@ public class DataInitializer implements ApplicationListener<ApplicationReadyEven
             user.setFirstName("The User");
             user.setLastName("User" + i);
             user.setEmail(defaultEmail);
-            user.setPassword("123456");
+            user.setPassword(passwordEncoder.encode("123456"));
             user.setRoles(Set.of(userRole));
-            userRepository.save(user);}
+            userRepository.save(user);
+            System.out.println("Default vet user " + i + " created successfully.");
+        }
     }
 
 
@@ -59,9 +63,10 @@ public class DataInitializer implements ApplicationListener<ApplicationReadyEven
             user.setFirstName("Admin");
             user.setLastName("Admin" + i);
             user.setEmail(defaultEmail);
-            user.setPassword("123456");
+            user.setPassword(passwordEncoder.encode("123456"));
             user.setRoles(Set.of(adminRole));
             userRepository.save(user);
+            System.out.println("Default admin user " + i + " created successfully.");
         }
     }
     private void createDefaultRoleIfNotExits(Set<String> roles){
@@ -81,3 +86,4 @@ public class DataInitializer implements ApplicationListener<ApplicationReadyEven
         return ApplicationListener.super.supportsAsyncExecution();
     }
 }
+
