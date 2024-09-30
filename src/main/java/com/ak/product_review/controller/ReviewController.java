@@ -34,7 +34,7 @@ public class ReviewController {
             return ResponseEntity.ok(new ApiResponse("Get review Success!", reviewDto));
 
         } catch (ResourceNotFoundException e) {
-            return ResponseEntity.ok().build();
+            return ResponseEntity.ok(new ApiResponse("review not found",null));
         }
     }
     @PostMapping("/create/{userId}/{productId}")
