@@ -1,6 +1,8 @@
-package com.dailycodework.dreamshops.data;
+package com.ak.product_review.data;
 
-import com.dailycodework.dreamshops.model.Role;
+
+
+import com.ak.product_review.model.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

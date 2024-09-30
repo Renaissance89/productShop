@@ -1,6 +1,8 @@
-package com.dailycodework.dreamshops.service.category;
+package com.ak.product_review.service.category;
 
-import com.dailycodework.dreamshops.model.Category;
+
+
+import com.ak.product_review.model.Category;
 
 import java.util.List;
 

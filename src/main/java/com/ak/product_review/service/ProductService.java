@@ -36,7 +36,8 @@ public class ProductService implements IProductService {
                 request.getBrand(),
                 request.getPrice(),
                 request.getInventory(),
-                request.getDescription()
+                request.getDescription(),
+                request.getCategory()
         );
     }
 

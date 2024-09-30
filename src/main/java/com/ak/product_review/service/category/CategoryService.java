@@ -1,9 +1,10 @@
-package com.dailycodework.dreamshops.service.category;
+package com.ak.product_review.service.category;
 
-import com.dailycodework.dreamshops.exceptions.AlreadyExistsException;
-import com.dailycodework.dreamshops.exceptions.ResourceNotFoundException;
-import com.dailycodework.dreamshops.model.Category;
-import com.dailycodework.dreamshops.repository.CategoryRepository;
+
+import com.ak.product_review.exceptions.AlreadyExistsException;
+import com.ak.product_review.exceptions.ResourceNotFoundException;
+import com.ak.product_review.model.Category;
+import com.ak.product_review.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
