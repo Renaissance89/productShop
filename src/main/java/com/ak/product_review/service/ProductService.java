@@ -28,8 +28,7 @@ public class ProductService implements IProductService {
     private final ModelMapper modelMapper;
     private final ImageRepository imageRepository;
     private final CartItemRepository cartItemRepository;
-    private final OrderRepository orderRepository;
-    private final OrderItemRepository orderItemRepository;
+
 
     @Override
     public Product addProduct(AddProductRequest request) {
@@ -70,7 +69,7 @@ public class ProductService implements IProductService {
     @Override
     public void deleteProductById(Long id) {
         List<CartItem> cartItems = cartItemRepository.findByProductId(id);
-        List<OrderItem> orderItems = orderItemRepository.findByProductId(id);
+
         productRepository.findById(id)
                 .ifPresentOrElse(product -> {
                     // Functional approach for category removal
@@ -85,9 +84,7 @@ public class ProductService implements IProductService {
                             .forEach(cartItemRepository::save);
 
                     // Functional approach for updating order items
-                    orderItems.stream()
-                            .peek(orderItem -> orderItem.setProduct(null))
-                            .forEach(orderItemRepository::save);
+
 
                     productRepository.delete(product);
                 }, () -> {

@@ -11,6 +11,8 @@ import com.ak.product_review.request.LoginRequest;
 import com.ak.product_review.response.ApiResponse;
 
 import com.ak.product_review.response.JwtResponse;
+import com.ak.product_review.service.AuthenticationService;
+import com.ak.product_review.service.IAuthenticationService;
 import com.ak.product_review.service.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,7 @@ public class AuthenticationController {
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
     private final IUserService userService;
+    private final IAuthenticationService authenticationService;
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse> login(@Valid @RequestBody LoginRequest request) {
@@ -52,12 +55,12 @@ public class AuthenticationController {
         }
 
     }
-    @PostMapping("/signup")
-    public ResponseEntity<ApiResponse> createUser(@RequestBody CreateUserRequest request) {
+    @PostMapping("/signUp")
+    public ResponseEntity<ApiResponse> signUp(@RequestBody CreateUserRequest request) {
         try {
-            User user = userService.createUser(request);
-            UserDto userDto = userService.convertUserToDto(user);
-            return ResponseEntity.ok(new ApiResponse("Create User Success!", userDto));
+            User user = authenticationService.signUp(request);
+            UserDto userDto = authenticationService.convertUserToDto(user);
+            return ResponseEntity.ok(new ApiResponse("signUp User Success!", userDto));
             // return ResponseEntity.status(HttpStatus.OK).build();
         } catch (AlreadyExistsException e) {
             return ResponseEntity.status(CONFLICT).body(new ApiResponse(e.getMessage(), 0));
