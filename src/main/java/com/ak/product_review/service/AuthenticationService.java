@@ -37,7 +37,7 @@ public class AuthenticationService implements IAuthenticationService {
                     user.setPassword(passwordEncoder.encode(request.getPassword()));
                     user.setFirstName(request.getFirstName());
                     user.setLastName(request.getLastName());
-                    if(request.getRole() == "user") {
+                    if(request.getRole().equals("user") ) {
                         user.setRoles(Set.of(userRole));
                     }else{
                         user.setRoles(Set.of(adminRole));
