@@ -34,7 +34,7 @@ public class ShopConfig {
     private final JwtAuthEntryPoint authEntryPoint;
 
     private static final List<String> SECURED_URLS =
-            List.of("/api/v1/carts/**", "/api/v1/cartItems/**","/api/v1/users/**","/api/v1/products/**","/api/v1/images/**","/api/v1/categories/**","/api/v1/products/**");
+            List.of("/api/v1/carts/**", "/api/v1/cartItems/**","/api/v1/users/**","/api/v1/products/**","/api/v1/categories/**","/api/v1/products/**");
 
 
     @Bean
